@@ -166,3 +166,22 @@ td.num,th.num{font-variant-numeric:tabular-nums}
 .result .rfrom{font-size:13px;color:var(--sub);margin:0 0 .2rem}
 /* 2026-11-23 答えの後の「次の道具へ」1行（押しやすい高さ） */
 #xEnsei{display:inline-flex;align-items:center;min-height:44px;margin:.2rem 0 .3rem;font-size:15px}
+
+/* 2026-12-25 ゲオのページ: 困りごと別の入口（押せる高さ44px）と、締切の表 */
+.scene{list-style:none;margin:.1rem 0 0;padding:0}
+.scene li{margin:0;border-top:1px solid var(--line-l)}
+.scene li:first-child{border-top:0}
+.scene a{display:flex;align-items:center;min-height:44px;font-size:15.5px}
+.form input[type="date"]{width:100%;min-width:0;min-height:44px;text-align:left}
+.dl{margin-top:.8rem}
+.dl th{width:42%;white-space:normal;font-weight:700}
+.dl td b{display:block;font-size:17px;line-height:1.4}
+.dl small{display:block;font-size:14px;color:var(--sub)}
+.copybtn{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:.5rem 1rem;background:#fff;color:var(--ink);border:1px solid var(--ink);cursor:pointer}
+.copybtn:disabled{color:var(--sub);border-color:var(--line);cursor:default}
+#ima p{margin:.1rem 0 0}
+#ima summary{display:flex;align-items:center;min-height:44px;cursor:pointer;color:var(--link);font-size:14.5px;list-style:none}
+#ima summary::-webkit-details-marker{display:none}
+#ima summary::before{content:"＋";margin-right:.35rem}
+#ima details[open] summary::before{content:"－"}
+.kk{white-space:nowrap}

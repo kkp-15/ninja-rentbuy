@@ -95,7 +95,7 @@
 <!-- 共通部品 D4（kkp-kit を kit/ にコピーしたもの。中は手で直さず kkp-kit 側で直して sync.sh） -->
 <link rel="stylesheet" href="/kit/kit.css?v=f72513b">
 <script src="/kit/kit.js?v=f72513b" defer></script>
-<link rel="stylesheet" href="/style.css?v=20261123b">
+<link rel="stylesheet" href="/style.css?v=20261225">
 <!-- kkp-rel-d4:start -->
 <style id="kkp-rel-d4">
 /* あわせて使えるアプリ（統一仕様の欄）を D4 に: 和紙の面・筆の見出し・墨の字＋オレンジの下線＋道しるべ。入れ物なので影なし（kit: 影は押せるものだけ）。中身とリンクは触らない（インライン style に勝つため !important） */
@@ -349,6 +349,8 @@ var A8_IMG = 'https://www19.a8.net/0.gif?a8mat=' + A8_MAT;
 var AMAZON_TAG = 'kkp15-22';
 // DATA_END
 
+// ゲオあれこれレンタルは2026-12-21からメンテナンスで新規注文を停止中。再開したら空文字に戻す（/camera/・/geo-arekore/ も）
+var GEO_STOP = 'いまゲオは新しい注文を止めています（12月25日確認・再開は未定）。';
 // CALC_START
 // 1回の料金 = 基本料金（2泊3日）＋ 2泊を超えた泊数 × 延長料金。借りる泊数 = 旅行の泊数 ＋ 前後のゆとり
 function rentOnce(fee, tripNights, extraNights) {
@@ -477,7 +479,7 @@ function judge(once, price, resale, years, trips) {
     if (r.choice === 'rent') {
       cta.href = a8(s.geo);
       cta.textContent = '借りるなら：ゲオで' + s.name + 'サイズ（' + s.range + '）の一覧を見る';
-      $('ctaNote').textContent = 'PR・料金は' + CHECKED + ' 確認。本州・四国・九州は往復送料無料。支払いはクレジットカードのみ。';
+      $('ctaNote').textContent = GEO_STOP + 'PR・料金は' + CHECKED + ' 確認。本州・四国・九州は往復送料無料。支払いはクレジットカードのみ。';
       $('a8px').innerHTML = '<img border="0" width="1" height="1" src="' + A8_IMG + '" alt="">';
       $('killer').hidden = false;
     } else {

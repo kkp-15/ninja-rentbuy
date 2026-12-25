@@ -54,3 +54,23 @@ function load(rel) {
   }
   console.log('hayami ok');
 }
+
+// ===== ゲオのページの締切（/geo-arekore/）=====
+{
+  const html = readFileSync(new URL('../geo-arekore/index.html', import.meta.url), 'utf8');
+  const src = html.split('// DATE_START')[1].split('// DATE_END')[0];
+  const { deadlines } = new Function(src + '; return { deadlines };')();
+  const f = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+  // 1/10〜1/12: 公式の例「終了日12/1→発送締切12/2正午」と同じ数え方
+  let r = deadlines(new Date(2027, 0, 10), new Date(2027, 0, 12));
+  assert.deepEqual([f(r.open), f(r.card), f(r.cancel), f(r.ret)], ['2026-12-10', '2026-12-21', '2027-1-6', '2027-1-13']);
+  // 月末・年またぎ: 3/31開始の1か月前は2/28、12/31終了の翌日は1/1
+  r = deadlines(new Date(2027, 2, 31), new Date(2027, 11, 31));
+  assert.deepEqual([f(r.open), f(r.card), f(r.cancel), f(r.ret)], ['2027-2-28', '2027-3-11', '2027-3-27', '2028-1-1']);
+  // 「借りるのと買うの」の表と計算が同じ答えか
+  const cam = load('../camera/index.html').judge, suit = load('../index.html');
+  for (const [name, fee, price, from] of [['EOS R100', 6490, 133100, 7], ['ZV-1 II', 5990, 125400, 7], ['Osmo Action 5 Pro', 3990, 50600, 5]]) assert.equal(cam(fee, price, 0, 3, 1).maxRent + 1, from, name);
+  assert.equal(suit.rentOnce(2790, 4, 1), 3450);
+  assert.equal(suit.judge(3450, 30000, 0, 3, 1).maxRent + 1, 3);
+  console.log('geo ok');
+}
